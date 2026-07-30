@@ -1,0 +1,33 @@
+# Virtual Environment
+.venv/
+
+# Environment Variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Chroma Database
+data/chroma_db/
+
+# Uploaded Documents
+data/uploads/
+
+# OS Files
+.DS_Store
+Thumbs.db
