@@ -5,7 +5,7 @@ from backend.ingestion.embedder import embed_chunks
 from backend.retrieval.vector_store import VectorStore
 
 pages = load_document(
-    str(config.UPLOAD_DIR / "sample.txt")
+    str(config.UPLOAD_DIR / "company_handbook.txt")
 )
 
 chunks = chunk_pages(pages)

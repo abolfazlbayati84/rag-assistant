@@ -28,6 +28,11 @@ class Settings(BaseSettings):
     CHUNK_OVERLAP: int = 50
 
     # -----------------------------
+    # Retrieval
+    # -----------------------------
+    TOP_K: int = 5
+
+    # -----------------------------
     # Embedding Model
     # -----------------------------
     EMBEDDING_MODEL: str = "openai/text-embedding-3-small"
