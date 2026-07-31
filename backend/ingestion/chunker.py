@@ -2,6 +2,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from backend.config import config
 
+import uuid
+
 
 def chunk_pages(pages: list[dict]) -> list[dict]:
     """
@@ -27,7 +29,7 @@ def chunk_pages(pages: list[dict]) -> list[dict]:
                     "text": chunk,
                     "page_number": page["page_number"],
                     "source": page["source"],
-                    "chunk_id": f'{page["page_number"]}_{i}',
+                    "chunk_id": str(uuid.uuid4()),
                 }
             )
 

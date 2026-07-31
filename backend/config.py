@@ -1,6 +1,9 @@
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 class Settings(BaseSettings):
@@ -27,19 +30,19 @@ class Settings(BaseSettings):
     # -----------------------------
     # Embedding Model
     # -----------------------------
-    EMBEDDING_MODEL: str = "text-embedding-3-small"
-
+    EMBEDDING_MODEL: str = "openai/text-embedding-3-small"
+    EMBEDDING_PROVIDER: str = "openrouter"
     # -----------------------------
     # LLM
     # -----------------------------
-    LLM_PROVIDER: str = "openai"
-    LLM_MODEL: str = "gpt-4o-mini"
+    LLM_PROVIDER: str = "openrouter"
+    LLM_MODEL: str = "openai/gpt-4o-mini"
 
     # -----------------------------
-    # API Keys
+    # API
     # -----------------------------
-    OPENAI_API_KEY: str = ""
-    ANTHROPIC_API_KEY: str = ""
+    OPENROUTER_API_KEY: str = ""
+    OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
 
     model_config = SettingsConfigDict(
         env_file=".env",
