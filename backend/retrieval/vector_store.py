@@ -98,6 +98,19 @@ class VectorStore:
             }
         )
 
+    def delete_all(self) -> None:
+        """
+        Delete all indexed documents.
+        """
+
+        self.client.delete_collection(
+            "documents"
+        )
+
+        self.collection = self.client.get_or_create_collection(
+            name="documents"
+        )
+
     def get_sources(self) -> list[str]:
 
         data = self.collection.get(
