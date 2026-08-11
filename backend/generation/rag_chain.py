@@ -3,6 +3,9 @@ from backend.generation.prompt import (
     SYSTEM_PROMPT,
     build_user_prompt,
 )
+from backend.generation.question_rewriter import (
+    QuestionRewriter,
+)
 from backend.retrieval.retriever import Retriever
 
 
@@ -14,16 +17,34 @@ class RAGChain:
 
         self.llm = LLM()
 
+        self.rewriter = QuestionRewriter()
+
     def ask(
         self,
         question: str,
+        history: list[dict],
+        sources: list[str] | None = None,
     ) -> dict:
 
-        chunks = self.retriever.retrieve(question)
+        standalone_question = self.rewriter.rewrite(
+            question,
+            history,
+        )
+
+        print(
+            f"Standalone question: "
+            f"{standalone_question}"
+        )
+
+        chunks = self.retriever.retrieve(
+            question=standalone_question,
+            sources=sources,
+        )
 
         user_prompt = build_user_prompt(
-            question,
-            chunks,
+            question=question,
+            chunks=chunks,
+            history=history,
         )
 
         answer = self.llm.generate(

@@ -18,7 +18,16 @@ async def chat(
     request: ChatRequest,
 ):
 
-    result = rag.ask(request.question)
+    history = [
+        message.model_dump()
+        for message in request.history
+    ]
+
+    result = rag.ask(
+        question=request.question,
+        history=history,
+        sources=request.sources,
+    )
 
     return ChatResponse(
         answer=result["answer"],

@@ -52,11 +52,24 @@ class VectorStore:
         self,
         query_embedding: list[float],
         k: int = 5,
+        sources: list[str] | None = None,
     ) -> list[dict]:
 
+        query_parameters = {
+            "query_embeddings": [query_embedding],
+            "n_results": k,
+        }
+
+        if sources:
+
+            query_parameters["where"] = {
+                "source": {
+                    "$in": sources
+                }
+            }
+
         results = self.collection.query(
-            query_embeddings=[query_embedding],
-            n_results=k,
+            **query_parameters
         )
 
         retrieved = []

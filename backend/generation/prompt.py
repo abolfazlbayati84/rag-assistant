@@ -15,12 +15,18 @@ Rules:
 combine them.
 
 5. Keep answers concise but complete.
+
+6. Use the conversation history only to understand references
+like "he", "she", "it", or "that". Never use history as a
+source of factual information. The retrieved context is the
+only source of truth.
 """
 
 
 def build_user_prompt(
     question: str,
     chunks: list[dict],
+    history: list[dict],
 ) -> str:
 
     context = "\n\n".join(
@@ -28,12 +34,27 @@ def build_user_prompt(
         for chunk in chunks
     )
 
+    if history:
+
+        conversation = "\n".join(
+            f"{message['role'].capitalize()}: {message['content']}"
+            for message in history
+        )
+
+    else:
+
+        conversation = "No previous conversation."
+
     return f"""
-Context:
+Conversation History:
+
+{conversation}
+
+Retrieved Context:
 
 {context}
 
-Question:
+Current User Question:
 
 {question}
 """

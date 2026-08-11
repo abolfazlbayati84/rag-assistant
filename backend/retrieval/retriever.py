@@ -15,6 +15,7 @@ class Retriever:
         self,
         question: str,
         k: int | None = None,
+        sources: list[str] | None = None,
     ) -> list[dict]:
 
         if self.vector_store.count() == 0:
@@ -35,4 +36,5 @@ class Retriever:
         return self.vector_store.search(
             query_embedding=query_embedding,
             k=k,
+            sources=sources,
         )

@@ -57,20 +57,27 @@ def render_chat():
 
         st.markdown(question)
 
-    with st.spinner("Thinking..."):
-
-        try:
-
-            result = ask_question(
-                question
-            )
-
-        except Exception as e:
-
-            st.error(str(e))
-            return
+    selected_documents = st.session_state.get(
+        "selected_documents",
+        [],
+    )
 
     with st.chat_message("assistant"):
+
+        with st.spinner("Thinking..."):
+
+            try:
+
+                result = ask_question(
+                    question=question,
+                    history=st.session_state.messages,
+                    sources=selected_documents,
+                )
+
+            except Exception as e:
+
+                st.error(str(e))
+                return
 
         st.markdown(
             result["answer"]
