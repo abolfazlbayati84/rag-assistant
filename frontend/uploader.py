@@ -5,20 +5,32 @@ from api import upload_document
 
 def render_upload():
 
-    st.header("Upload Document")
+    st.header("📤 Upload Documents")
+
+    st.caption(
+        "Add PDF or TXT documents to your knowledge base."
+    )
 
     uploaded_file = st.file_uploader(
-        "Choose a PDF or TXT file",
+        "Choose a document",
         type=["pdf", "txt"],
+        label_visibility="collapsed",
     )
 
     if uploaded_file is None:
         return
 
-    if st.button("Upload"):
+    st.write(
+        f"Selected: **{uploaded_file.name}**"
+    )
+
+    if st.button(
+        "📥 Upload and index",
+        use_container_width=True,
+    ):
 
         with st.spinner(
-            "Indexing document..."
+            "Uploading and indexing document..."
         ):
 
             try:
@@ -32,11 +44,14 @@ def render_upload():
                 )
 
                 st.info(
-                    f"Indexed {result['chunks']} chunks."
+                    f"Successfully indexed "
+                    f"**{result['chunks']} chunks**."
                 )
 
                 st.rerun()
 
             except Exception as e:
 
-                st.error(str(e))
+                st.error(
+                    f"Upload failed: {str(e)}"
+                )

@@ -14,10 +14,14 @@ st.set_page_config(
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
+if "selected_documents" not in st.session_state:
+    st.session_state.selected_documents = []
+
 st.title("📚 RAG Document Assistant")
 
-st.write(
-    "Upload documents and ask questions based on their content."
+st.caption(
+    "Upload your documents and ask questions using "
+    "AI-powered semantic search."
 )
 
 render_sidebar()

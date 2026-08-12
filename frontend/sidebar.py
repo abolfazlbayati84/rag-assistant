@@ -16,76 +16,161 @@ def render_sidebar():
 
         if documents:
 
-            selected_documents = []
+            # ---------------------------------
+            # Initialize document selection
+            # ---------------------------------
+
+            if "selected_documents" not in st.session_state:
+                st.session_state.selected_documents = documents.copy()
+
+            # Remove documents that no longer exist
+            st.session_state.selected_documents = [
+                doc
+                for doc in st.session_state.selected_documents
+                if doc in documents
+            ]
+
+            # ---------------------------------
+            # Selection controls
+            # ---------------------------------
 
             st.sidebar.caption(
-                "Select documents to use for retrieval."
+                "Choose which documents the AI can search."
             )
 
-            for doc in documents:
+            col1, col2 = st.sidebar.columns(2)
 
-                selected = st.sidebar.checkbox(
-                    doc,
-                    value=True,
-                    key=f"select_{doc}",
-                )
+            if col1.button(
+                "Select all",
+                use_container_width=True,
+            ):
+                st.session_state.selected_documents = documents.copy()
 
-                if selected:
-                    selected_documents.append(doc)
+                for doc in documents:
+                    st.session_state[f"selected_{doc}"] = True
 
-            st.session_state.selected_documents = (
-                selected_documents
+                st.rerun()
+
+            if col2.button(
+                "Clear",
+                use_container_width=True,
+            ):
+                st.session_state.selected_documents = []
+
+                for doc in documents:
+                    st.session_state[f"selected_{doc}"] = False
+
+                st.rerun()
+
+            selected_count = len(
+                st.session_state.selected_documents
+            )
+
+            st.sidebar.info(
+                f"📚 {selected_count} of {len(documents)} "
+                "documents selected"
             )
 
             st.sidebar.divider()
 
+            # ---------------------------------
+            # Document selection
+            # ---------------------------------
+
             for doc in documents:
 
-                col1, col2 = st.sidebar.columns(
-                    [4, 1]
+                checkbox_key = f"selected_{doc}"
+
+                if checkbox_key not in st.session_state:
+                    st.session_state[checkbox_key] = (
+                        doc in st.session_state.selected_documents
+                    )
+
+                selected = st.sidebar.checkbox(
+                    doc,
+                    key=checkbox_key,
                 )
 
-                col1.write(
-                    f"📄 {doc}"
-                )
+                if selected:
+
+                    if doc not in st.session_state.selected_documents:
+                        st.session_state.selected_documents.append(doc)
+
+                else:
+
+                    if doc in st.session_state.selected_documents:
+                        st.session_state.selected_documents.remove(doc)
+
+            # ---------------------------------
+            # Document deletion
+            # ---------------------------------
+
+            st.sidebar.divider()
+
+            st.sidebar.subheader(
+                "Manage documents"
+            )
+
+            for doc in documents:
+
+                col1, col2 = st.sidebar.columns([5, 1])
+
+                col1.caption(doc)
 
                 if col2.button(
                     "🗑️",
                     key=f"delete_{doc}",
                 ):
 
-                    delete_document(doc)
+                    try:
 
-                    st.sidebar.success(
-                        f"Deleted {doc}"
-                    )
+                        delete_document(doc)
 
-                    if doc in st.session_state.selected_documents:
+                        if doc in st.session_state.selected_documents:
+                            st.session_state.selected_documents.remove(doc)
 
-                        st.session_state.selected_documents.remove(
-                            doc
-                        )
+                        checkbox_key = f"selected_{doc}"
 
-                    st.rerun()
+                        if checkbox_key in st.session_state:
+                            del st.session_state[checkbox_key]
+
+                        st.rerun()
+
+                    except Exception as e:
+
+                        st.sidebar.error(str(e))
 
         else:
 
             st.session_state.selected_documents = []
 
             st.sidebar.info(
-                "No indexed documents."
+                "No documents indexed yet."
+            )
+
+            st.sidebar.caption(
+                "Upload a PDF or TXT file to get started."
             )
 
     except Exception:
 
         st.sidebar.error(
-            "Cannot connect to API."
+            "Cannot connect to the RAG API."
         )
+
+    # ---------------------------------
+    # Conversation
+    # ---------------------------------
 
     st.sidebar.divider()
 
+    st.sidebar.subheader(
+        "Conversation"
+    )
+
     if st.sidebar.button(
-        "🗑️ Clear Chat"
+        "🗑️ Clear chat",
+        use_container_width=True,
     ):
 
         st.session_state.messages = []
