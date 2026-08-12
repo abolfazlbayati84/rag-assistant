@@ -68,6 +68,7 @@ The application follows a modular RAG architecture:
              └──────────────┘                └──────────────┘
 ```
 ## 🔄 RAG Pipeline
+```text
 Document
    │
    ▼
@@ -112,8 +113,10 @@ ChromaDB
                   │
                   ▼
           Answer + Sources
+```
 
 ## 🧩 Project Structure
+```text
 Rag-Prj/
 │
 ├── backend/
@@ -166,42 +169,42 @@ Rag-Prj/
 ├── pytest.ini
 ├── requirements.txt
 └── README.md
-
+```
 ## 🛠️ Technologies
 
-###### Backend
+##### Backend
 * Python
 * FastAPI
 * Uvicorn
 * Pydantic
 * Pydantic Settings
 
-###### RAG
+##### RAG
 * OpenAI-compatible API
 * OpenRouter
 * ChromaDB
 * Vector embeddings
 * Semantic retrieval
 
-###### Document Processing
+##### Document Processing
 * PyMuPDF for PDF processing
 * Custom text processing and chunking
 
-###### Frontend
+##### Frontend
 * Streamlit
 * Requests
 
-###### Deployment
+##### Deployment
 * Docker
 * Docker Compose
 
 
 ## 🤖 Models
 
-###### Embedding Model
+##### Embedding Model
 * openai/text-embedding-3-small
 
-## LLM
+##### LLM
 * openai/gpt-4o-mini
 
 ## 🐳 Running with Docker
@@ -251,7 +254,7 @@ The overlapping region helps prevent information from being lost at chunk bounda
 Each document chunk is converted into a numerical vector using the configured embedding model.
 
 Conceptually:
-
+```text
 Text Chunk
     │
     ▼
@@ -259,14 +262,14 @@ Embedding Model
     │
     ▼
 [0.012, -0.183, 0.492, ...]
-
+```
 The resulting vector represents the semantic meaning of the text.
 
 The same embedding process is applied to user questions.
 
 ## 🔎 Retrieval
 When a user asks a question:
-
+```text
 Question
    │
    ▼
@@ -277,7 +280,7 @@ Vector Similarity Search
    │
    ▼
 Top-K Relevant Chunks
-
+```
 The current default value is:
 
 TOP_K = 5
@@ -326,7 +329,7 @@ Current user question
 and constructs the prompt sent to the LLM.
 
 The generation pipeline is:
-
+```text
 Question
    +
 Conversation History
@@ -341,7 +344,7 @@ LLM
    │
    ▼
 Answer
-
+```
 ## 🛡️ Grounded Answers
 The system prompt instructs the model to answer only from the retrieved context.
 
@@ -379,7 +382,7 @@ Retrieved source display
 Clear chat functionality
 
 The frontend communicates with the FastAPI backend through HTTP requests.
-
+```text
 Streamlit
     │
     │ HTTP
@@ -388,7 +391,7 @@ FastAPI
     │
     ▼
 RAG Backend
-
+```
 ## 📦 Dependencies
 All Python dependencies are listed in:
 
@@ -397,3 +400,25 @@ requirements.txt
 Install them with:
 
 pip install -r requirements.txt
+
+## Project Status
+The current implementation has been tested end-to-end locally and through Docker.
+
+The Dockerized application has been verified to:
+
+* start successfully
+* expose the FastAPI backend
+* expose the Streamlit frontend
+* accept document uploads
+* index uploaded documents
+* retrieve relevant document context
+* generate answers through OpenRouter
+* display retrieved sources
+* filter retrieval by selected documents
+* maintain conversation context
+* delete documents
+* persist application data through Docker storage
+
+## Author
+##### Abolfazl Bayati
+This project was developed as a practical implementation of a Retrieval-Augmented Generation system, with emphasis on understanding and implementing the complete pipeline from document ingestion to retrieval and grounded answer generation.
