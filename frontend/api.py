@@ -1,7 +1,12 @@
+import os
+
 import requests
 
 
-API_URL = "http://127.0.0.1:8000"
+API_URL = os.getenv(
+    "BACKEND_URL",
+    "http://127.0.0.1:8000",
+)
 
 
 def get_documents():
@@ -15,7 +20,9 @@ def get_documents():
     return response.json()["documents"]
 
 
-def upload_document(uploaded_file):
+def upload_document(
+    uploaded_file,
+):
 
     response = requests.post(
         f"{API_URL}/upload",
